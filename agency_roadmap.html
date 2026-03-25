@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Skill Roadmap</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f2;color:#1a1a1a;min-height:100vh;padding:1rem}
+  h1{font-size:20px;font-weight:600;margin-bottom:4px}
+  .subtitle{font-size:13px;color:#666;margin-bottom:1.5rem}
+
+  .phase-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#999;margin:1.5rem 0 .6rem;padding-left:2px}
+  .phase-label:first-of-type{margin-top:0}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:6px}
+
+  .skill-card{border-radius:12px;padding:.85rem 1rem;cursor:pointer;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s}
+  .skill-card:active{transform:scale(.97)}
+
+  .skill-card.teal{background:#E1F5EE;border-color:#9FE1CB}
+  .skill-card.purple{background:#EEEDFE;border-color:#CECBF6}
+  .skill-card.coral{background:#FAECE7;border-color:#F5C4B3}
+
+  .skill-name{font-size:14px;font-weight:600;margin-bottom:4px}
+  .skill-card.teal .skill-name{color:#085041}
+  .skill-card.purple .skill-name{color:#3C3489}
+  .skill-card.coral .skill-name{color:#712B13}
+
+  .skill-meta{font-size:12px}
+  .skill-card.teal .skill-meta{color:#0F6E56}
+  .skill-card.purple .skill-meta{color:#534AB7}
+  .skill-card.coral .skill-meta{color:#993C1D}
+
+  .insight-bar{border-radius:10px;padding:.7rem 1rem;margin-bottom:6px;font-size:12.5px;line-height:1.5}
+  .insight-bar.teal{background:#E1F5EE;color:#085041;border-left:3px solid #1D9E75}
+  .insight-bar.purple{background:#EEEDFE;color:#3C3489;border-left:3px solid #7F77DD}
+  .insight-bar.amber{background:#FAEEDA;color:#633806;border-left:3px solid #BA7517}
+
+  .target-card{background:#FAEEDA;border-radius:12px;padding:1rem 1.1rem;border:1px solid #FAC775;margin-top:1.25rem}
+  .target-title{font-size:14px;font-weight:600;color:#412402;margin-bottom:8px}
+  .target-row{display:flex;justify-content:space-between;font-size:13px;color:#633806;padding:4px 0;border-bottom:1px solid #FAC775}
+  .target-row:last-child{border-bottom:none;font-weight:600;color:#412402;margin-top:4px;padding-top:8px}
+
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:flex-end;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem;width:100%;max-width:560px;max-height:80vh;overflow-y:auto}
+  .modal-handle{width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 1.2rem}
+  .modal-title{font-size:17px;font-weight:600;margin-bottom:.3rem}
+  .modal-badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:.85rem}
+  .modal-badge.teal{background:#E1F5EE;color:#0F6E56}
+  .modal-badge.purple{background:#EEEDFE;color:#534AB7}
+  .modal-badge.coral{background:#FAECE7;color:#993C1D}
+  .modal-section{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#999;margin:.9rem 0 .4rem}
+  .modal-body{font-size:14px;color:#444;line-height:1.6}
+  .modal-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0eeea;font-size:13.5px}
+  .modal-row:last-child{border-bottom:none}
+  .modal-row span:last-child{font-weight:600;color:#1a1a1a}
+  .close-btn{width:100%;margin-top:1.25rem;padding:.7rem;border-radius:10px;border:1px solid #e5e5e0;background:#f5f5f2;font-size:14px;font-weight:500;cursor:pointer;color:#1a1a1a}
+  .close-btn:active{background:#e5e5e0}
+
+  .learn-tag{display:inline-block;background:#fff;border:1px solid #e5e5e0;border-radius:20px;font-size:11.5px;padding:3px 10px;margin:3px 3px 0 0;color:#555}
+  footer{text-align:center;font-size:11px;color:#bbb;margin-top:2rem;padding-bottom:1rem}
+</style>
+</head>
+<body>
+
+<h1>Agency Skill Roadmap</h1>
+<p class="subtitle">Tap any skill card to see what to learn and how to sell it.</p>
+
+<div class="phase-label">Phase 1 — Weeks 1–4 · Quick wins, close first clients</div>
+
+<div class="skills-grid">
+  <div class="skill-card teal" onclick="openModal('gmb')">
+    <div class="skill-name">GMB setup</div>
+    <div class="skill-meta">Door-opener service</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">~3–4hrs to learn</div>
+  </div>
+  <div class="skill-card teal" onclick="openModal('website')">
+    <div class="skill-name">5-page website</div>
+    <div class="skill-meta">Core agency offer</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">You already can build</div>
+  </div>
+  <div class="skill-card teal" onclick="openModal('whatsapp')">
+    <div class="skill-name">WhatsApp chatbot</div>
+    <div class="skill-meta">Easy upsell</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">~4hrs to learn</div>
+  </div>
+</div>
+
+<div class="insight-bar teal">These 3 skills together make a complete first client offer. Target: ₹20–40k per client, close 2 clients in month 1.</div>
+
+<div class="phase-label">Phase 2 — Month 2–3 · Build recurring income</div>
+
+<div class="skills-grid">
+  <div class="skill-card purple" onclick="openModal('meta')">
+    <div class="skill-name">Meta ads</div>
+    <div class="skill-meta">₹5–15k/mo retainer</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">Weekend to learn basics</div>
+  </div>
+  <div class="skill-card purple" onclick="openModal('seo')">
+    <div class="skill-name">Local SEO</div>
+    <div class="skill-meta">₹5–10k/mo retainer</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">Pairs well with GMB</div>
+  </div>
+  <div class="skill-card purple" onclick="openModal('ai')">
+    <div class="skill-name">AI automation</div>
+    <div class="skill-meta">₹15–30k project</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">Your biggest edge</div>
+  </div>
+</div>
+
+<div class="insight-bar purple">Retainer game starts here. 5 retainer clients @ ₹8k/mo = ₹40k/mo passive baseline.</div>
+
+<div class="phase-label">Phase 3 — Month 4–6 · High-ticket, scale up</div>
+
+<div class="skills-grid">
+  <div class="skill-card coral" onclick="openModal('ecomm')">
+    <div class="skill-name">E-comm store</div>
+    <div class="skill-meta">₹30–60k project</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">Shopify / WooCommerce</div>
+  </div>
+  <div class="skill-card coral" onclick="openModal('crm')">
+    <div class="skill-name">CRM + automation</div>
+    <div class="skill-meta">₹20–40k setup</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">Clinics, coaching</div>
+  </div>
+  <div class="skill-card coral" onclick="openModal('gads')">
+    <div class="skill-name">Google Ads</div>
+    <div class="skill-meta">₹8–20k/mo retainer</div>
+    <div class="skill-meta" style="margin-top:4px;font-size:11px;opacity:.8">High intent traffic</div>
+  </div>
+</div>
+
+<div class="insight-bar amber">By month 6: 3 project clients × ₹25k + 5 retainer clients × ₹8k = ₹1.15L/mo realistic floor.</div>
+
+<div class="target-card">
+  <div class="target-title">Month 6 income target</div>
+  <div class="target-row"><span>3 one-time projects avg ₹25k</span><span>₹75,000</span></div>
+  <div class="target-row"><span>5 retainer clients avg ₹8k/mo</span><span>₹40,000</span></div>
+  <div class="target-row"><span>Total monthly revenue</span><span>₹1,15,000</span></div>
+</div>
+
+<footer>Tap any card for detailed learning + pitch guide</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <div id="modal-badge" class="modal-badge"></div>
+    <div id="modal-title" class="modal-title"></div>
+    <div class="modal-section">What it is</div>
+    <div id="modal-what" class="modal-body"></div>
+    <div class="modal-section">Numbers</div>
+    <div id="modal-numbers"></div>
+    <div class="modal-section">How to learn</div>
+    <div id="modal-learn" class="modal-body"></div>
+    <div class="modal-section">How to pitch it</div>
+    <div id="modal-pitch" class="modal-body"></div>
+    <button class="close-btn" onclick="document.getElementById('overlay').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+var data = {
+  gmb: {
+    phase: 'teal', label: 'Phase 1 · Quick win',
+    title: 'Google Business Profile setup',
+    what: 'Set up and optimise a business\'s Google Maps listing so they appear when customers nearby search for their service. Most local businesses in India have unclaimed or poorly set up profiles.',
+    numbers: [
+      ['Time to do one setup', '2–3 hours'],
+      ['Client value (one-time)', '₹3,000–8,000'],
+      ['Time to learn', '3–4 hours (YouTube)'],
+      ['Upsell opportunity', 'Monthly GMB management ₹2–3k/mo'],
+    ],
+    learn: 'Search "Google Business Profile optimisation 2024" on YouTube. Spend 3 hours watching 2–3 videos. Then do one free setup for a local business as a case study before charging.',
+    pitch: 'Find businesses that don\'t show on Maps when you search their service in their city. Show them the screenshot. Say: "Your competitor is getting all the calls from Google Maps — I can fix this for you in 48 hours."'
+  },
+  website: {
+    phase: 'teal', label: 'Phase 1 · Core offer',
+    title: '5-page business website',
+    what: 'A clean, mobile-friendly website: Home, About, Services, Contact, and one more page. Built on WordPress, Webflow, or custom code depending on client. You already have the coding skills.',
+    numbers: [
+      ['Time to build', '3–5 days'],
+      ['Client value', '₹10,000–25,000'],
+      ['Hosting upsell', '₹1,500–3,000/yr'],
+      ['Maintenance retainer', '₹2,000–4,000/mo'],
+    ],
+    learn: 'You already know how to build. Learn WordPress + Elementor basics (4hrs) if clients want a CMS they can edit themselves. That handles 80% of requests.',
+    pitch: 'Search their business name — if they have no website or a bad one, that\'s your opening. "Your customers are searching for you online and landing on your competitor\'s site. Let me change that."'
+  },
+  whatsapp: {
+    phase: 'teal', label: 'Phase 1 · Easy upsell',
+    title: 'WhatsApp chatbot / automation',
+    what: 'Auto-reply to WhatsApp messages, qualify leads, collect name/number/query, and notify the owner. Built using WATI, Interakt, or Twilio API. Works 24/7 so the business never misses a lead.',
+    numbers: [
+      ['Setup cost (one-time)', '₹8,000–15,000'],
+      ['Monthly management', '₹3,000–5,000/mo'],
+      ['Tool cost (WATI/Interakt)', '₹2,500–5,000/mo (client pays)'],
+      ['Time to set up', '4–6 hours'],
+    ],
+    learn: 'Sign up for WATI free trial. Watch their official YouTube tutorials (3hrs total). Build a sample bot for a fictional salon or clinic to show clients.',
+    pitch: 'Ask them: "How many WhatsApp messages do you get after 8pm that you reply to next morning?" Every missed message is a missed client. This bot replies instantly, always.'
+  },
+  meta: {
+    phase: 'purple', label: 'Phase 2 · Retainer',
+    title: 'Meta ads (Facebook & Instagram)',
+    what: 'Run paid ads on Facebook and Instagram to generate leads or footfall for local businesses. Ideal for salons, clinics, coaching institutes, restaurants, and real estate.',
+    numbers: [
+      ['Monthly retainer', '₹5,000–15,000 (your fee)'],
+      ['Client ad budget', '₹5,000–30,000/mo (separate)'],
+      ['Time to learn basics', '1 weekend (8–10 hours)'],
+      ['Time to see results', '2–4 weeks per campaign'],
+    ],
+    learn: 'Watch "Meta Ads for local businesses India 2024" on YouTube. Focus on lead generation campaigns, not brand awareness. Run a ₹500 test ad for yourself first.',
+    pitch: 'Show a before/after from another local business (or a case study from YouTube). "Right now you\'re waiting for referrals. With ₹8,000 in ads I can bring you 20+ new enquiries next month."'
+  },
+  seo: {
+    phase: 'purple', label: 'Phase 2 · Retainer',
+    title: 'Local SEO',
+    what: 'Optimise a business\'s website and Google profile to rank higher in local search results organically. Works very well combined with GMB setup as a bundled retainer.',
+    numbers: [
+      ['Monthly retainer', '₹5,000–10,000'],
+      ['Time to see results', '2–4 months'],
+      ['Bundle with GMB', 'GMB + SEO retainer ₹6,000–12,000/mo'],
+      ['Best niches', 'Clinics, lawyers, CA firms, coaching'],
+    ],
+    learn: 'Search "local SEO for service businesses" on YouTube. Focus on: Google Business Profile signals, local citations, on-page SEO basics, and getting reviews. 6–8 hours learning.',
+    pitch: 'Google the client\'s service in their city. Show them they\'re not on page 1. "Your competitor gets 50+ calls a month from this one search. Here\'s how I can get you there in 3 months."'
+  },
+  ai: {
+    phase: 'purple', label: 'Phase 2 · Your edge',
+    title: 'AI automation',
+    what: 'Build AI-powered workflows: auto-reply to leads, summarise customer enquiries, generate reports, automate follow-ups, and connect apps together. Built using n8n, Make.com, or Zapier + AI APIs.',
+    numbers: [
+      ['Project fee', '₹15,000–30,000'],
+      ['Monthly management', '₹4,000–8,000/mo'],
+      ['Tools used', 'n8n (self-hosted = free), Make.com, OpenAI API'],
+      ['Competitive advantage', 'Very few agencies in India offer this'],
+    ],
+    learn: 'You already run n8n (from your setup). Learn OpenAI API basics (2hrs). Build 3 sample automations: lead follow-up, appointment reminder, and review request sequence.',
+    pitch: 'Pick a repetitive task they do manually — replying to the same 10 WhatsApp questions, sending appointment reminders, following up with leads. "I\'ll automate this so you never do it manually again."'
+  },
+  ecomm: {
+    phase: 'coral', label: 'Phase 3 · High-ticket',
+    title: 'E-commerce store',
+    what: 'Build a full online store on Shopify or WooCommerce. Products, payments (Razorpay/PayU), shipping, and inventory management. Big opportunity as Indian D2C market is booming.',
+    numbers: [
+      ['Project fee', '₹30,000–60,000'],
+      ['Maintenance retainer', '₹5,000–10,000/mo'],
+      ['Timeline', '2–3 weeks'],
+      ['Best clients', 'Clothing, food products, artisans, clinics selling products'],
+    ],
+    learn: 'Build a Shopify trial store end-to-end (Shopify has free tutorials). Learn WooCommerce on WordPress if clients want more control. 8–10 hours to get comfortable.',
+    pitch: 'Find businesses selling physically but not online. "You\'re leaving money on the table — people are searching for your product online and buying from someone else. Let me build your store in 2 weeks."'
+  },
+  crm: {
+    phase: 'coral', label: 'Phase 3 · High-ticket',
+    title: 'CRM + automation setup',
+    what: 'Set up a CRM (GoHighLevel, Zoho, or HubSpot free) for businesses to track leads, follow up automatically, and manage client relationships. Huge value for coaching institutes and clinics.',
+    numbers: [
+      ['Setup fee', '₹20,000–40,000'],
+      ['Monthly management', '₹5,000–8,000/mo'],
+      ['Best tool', 'GoHighLevel (₹10k/mo resell at ₹15k+)'],
+      ['Best niches', 'Coaching, clinics, real estate, salons'],
+    ],
+    learn: 'Sign up for GoHighLevel 14-day trial. Watch their YouTube channel (official). Focus on pipelines, automated follow-up sequences, and lead capture forms. 1 weekend to learn basics.',
+    pitch: '"How many leads do you get per month that never convert? How many times do you follow up?" Most say 1–2 times. Show them how a CRM follows up 7 times automatically and doubles conversion.'
+  },
+  gads: {
+    phase: 'coral', label: 'Phase 3 · Retainer',
+    title: 'Google Ads',
+    what: 'Run search ads on Google so businesses appear at the top when someone searches their exact service. Higher intent than Meta Ads — people are actively searching to buy.',
+    numbers: [
+      ['Monthly retainer', '₹8,000–20,000 (your fee)'],
+      ['Client ad budget', '₹10,000–50,000/mo (separate)'],
+      ['Best niches', 'Clinics, lawyers, coaching, real estate'],
+      ['Harder than Meta?', 'Yes — takes 2–3 weekends to learn properly'],
+    ],
+    learn: 'Google Skillshop (free, official) has a complete Google Ads certification. Focus on Search campaigns first, skip Display and YouTube until later. Get Google Ads certified — it builds trust.',
+    pitch: '"Someone just Googled \'dentist in Surat\' and clicked your competitor. That happens 200 times a month. Google Ads puts you at the top for exactly those searches."'
+  }
+};
+
+function openModal(key) {
+  var d = data[key];
+  document.getElementById('modal-badge').textContent  = d.label;
+  document.getElementById('modal-badge').className    = 'modal-badge ' + d.phase;
+  document.getElementById('modal-title').textContent  = d.title;
+  document.getElementById('modal-what').textContent   = d.what;
+  document.getElementById('modal-learn').textContent  = d.learn;
+  document.getElementById('modal-pitch').textContent  = d.pitch;
+
+  var numHtml = '';
+  d.numbers.forEach(function(row) {
+    numHtml += '<div class="modal-row"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+  });
+  document.getElementById('modal-numbers').innerHTML = numHtml;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+</script>
+</body>
+</html>
